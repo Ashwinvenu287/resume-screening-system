@@ -118,8 +118,8 @@ Make sure the following are installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-github-repository-url>
-cd <your-repository-name>
+git clone https://github.com/Ashwinvenu287/resume-screening-system.git
+cd resume-screening-system
 ```
 
 ### 2. Set Up the Backend
