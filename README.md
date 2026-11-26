@@ -78,7 +78,7 @@ Candidates are classified into three categories:
 ## Project Structure
 
 ```text
-Mini Project/
+resume-screening-system/
 │
 ├── backend/
 │   ├── core/
