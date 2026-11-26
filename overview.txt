@@ -1,0 +1,259 @@
+# Intelligent NLP-Based Resume Screening System
+
+## 1. Project Overview
+
+The Resume Screening System is an NLP-based application designed to automate the initial screening and ranking of candidate resumes against a given job description.
+
+The system accepts a job description and multiple candidate resumes, extracts relevant information, identifies matching and missing skills, calculates similarity and skill scores, and ranks candidates based on their overall compatibility with the job requirements.
+
+The application consists of two main components:
+- A Python Flask backend responsible for document processing, NLP operations, scoring, and ranking.
+- A React frontend that provides the user interface for uploading documents and displaying screening results.
+
+## 2. Technology Stack
+
+### Backend
+
+**Programming Language:** Python
+
+**Web Framework:**
+- Flask
+- Flask-Cors
+
+**Document Processing:**
+- pdfplumber
+- python-docx
+
+**Machine Learning and NLP Libraries:**
+- spaCy
+- scikit-learn
+
+**NLP Techniques:**
+- Text preprocessing and lemmatization
+- Named Entity Recognition (NER)
+- TF-IDF vectorization
+- Cosine similarity
+- Phrase-based skill extraction
+- Skill synonym matching
+- Canonical skill mapping
+
+### Frontend
+
+**Core Technologies:**
+- React 19
+- JavaScript
+- Vite 7
+
+**UI and Styling:**
+- CSS
+- Custom CSS styling
+- Tailwind CSS dependency
+- Lucide React icons
+
+**React Concepts:**
+- Functional components
+- React Hooks
+- Component-based UI development
+- State management using useState
+
+## 3. System Architecture
+
+The application follows a frontend-backend architecture.
+
+**Frontend (React):**
+- Accepts job description and resume uploads.
+- Sends uploaded files to the backend through HTTP requests.
+- Receives screening results in JSON format.
+- Displays candidate rankings, scores, and skill information.
+
+**Backend (Flask):**
+- Receives uploaded documents through API endpoints.
+- Extracts text from supported document formats.
+- Processes the extracted text using NLP techniques.
+- Calculates similarity and skill matching scores.
+- Ranks candidates and returns the results.
+
+The frontend and backend communicate through REST API endpoints.
+
+## 4. NLP Processing Pipeline
+
+The backend uses a modular NLP pipeline consisting of the following stages:
+
+### 4.1 Document Text Extraction
+
+Text is extracted from uploaded PDF and DOCX documents using document-processing libraries.
+
+### 4.2 Text Preprocessing
+
+The extracted text is processed using spaCy.
+
+The preprocessing operations include:
+- Converting text to lowercase.
+- Removing stop words.
+- Removing punctuation.
+- Lemmatizing tokens.
+
+### 4.3 TF-IDF Vectorization
+
+TF-IDF (Term Frequency-Inverse Document Frequency) is used to convert the processed job description and resume text into numerical vectors.
+
+The implementation uses both unigrams and bigrams to represent individual words and two-word combinations.
+
+### 4.4 Cosine Similarity
+
+Cosine similarity is used to calculate the similarity between the job description and resume vectors.
+
+This produces a semantic similarity score representing the textual similarity between the two documents.
+
+### 4.5 Skill Extraction
+
+The system uses two approaches for identifying skills:
+
+**Named Entity Recognition (NER):**
+- Uses the spaCy English language model.
+- Identifies entities with selected labels such as ORG, PRODUCT, and WORK_OF_ART.
+- Includes a whitelist for short technical terms such as AI, ML, and NLP.
+
+**Phrase-Based Skill Extraction:**
+- Uses predefined skill phrases.
+- Matches relevant terms against the document text.
+- Uses a predefined synonym dictionary.
+
+### 4.6 Canonical Skill Mapping
+
+Extracted skills are mapped to canonical skill names to handle variations in terminology.
+
+For example, different representations of a technology can be mapped to a common skill name.
+
+### 4.7 Skill Matching
+
+The extracted skills from the resume are compared with the required skills identified from the job description.
+
+The system identifies:
+- Matched skills.
+- Missing skills.
+
+### 4.8 Weighted Skill Scoring
+
+A weighted scoring mechanism calculates the skill matching score based on the importance assigned to different skills.
+
+### 4.9 Final Score Calculation
+
+The semantic similarity score and weighted skill score are combined to calculate the final candidate score.
+
+### 4.10 Candidate Ranking
+
+Candidates are sorted in descending order based on their final scores.
+
+The system assigns one of three decision categories:
+
+| Final Score | Decision |
+|---|---|
+| 75 and above | STRONG MATCH |
+| 50 to below 75 | PARTIAL MATCH |
+| Below 50 | WEAK MATCH |
+
+## 5. Main Features
+
+- Upload a job description.
+- Upload multiple candidate resumes.
+- Extract text from PDF and DOCX documents.
+- Perform NLP-based text preprocessing.
+- Calculate TF-IDF-based text similarity.
+- Extract technical skills using NER and phrase matching.
+- Identify matched and missing skills.
+- Calculate weighted skill scores.
+- Generate final candidate scores.
+- Rank candidates based on their scores.
+- Assign candidate match categories.
+- Display screening results through a React interface.
+- Support individual resume scoring through a separate API endpoint.
+
+## 6. Project Directory Structure
+
+```text
+Mini Project/
+│
+├── backend/
+│   ├── core/
+│   ├── data/
+│   ├── JDs/
+│   ├── nlp/
+│   ├── Resumes/
+│   ├── utils/
+│   ├── app.py
+│   ├── main.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── package-lock.json
+│
+├── .gitignore
+├── FRONTEND_API_GUIDE.md
+├── overview.txt
+└── Project_Technical_Research.docx
+```
+
+## 7. API Endpoints
+
+The Flask backend provides the following API endpoints:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Checks backend availability |
+| POST | `/api/rank` | Screens and ranks multiple resumes |
+| POST | `/api/score-single` | Scores an individual resume |
+
+For request formats, response structures, and integration examples, refer to `FRONTEND_API_GUIDE.md`.
+
+## 8. Required Dependencies
+
+The backend uses the following Python packages:
+
+- Flask
+- Flask-Cors
+- spaCy
+- scikit-learn
+- pdfplumber
+- python-docx
+
+The spaCy English language model `en_core_web_sm` must also be installed separately.
+
+The frontend dependencies are managed through `package.json` and `package-lock.json`.
+
+## 9. Sample Output
+
+The project includes sample resume screening results containing:
+
+- Candidate ranking.
+- Semantic similarity scores.
+- Skill matching scores.
+- Final scores.
+- Matched skills.
+- Missing skills.
+- Decision categories.
+
+These sample results demonstrate the expected output of the screening system.
+
+## 10. Project Scope and Limitations
+
+The system provides an automated approach to initial resume screening using NLP-based text similarity and skill matching.
+
+The results depend on the extracted document text, predefined skill vocabulary, entity extraction, and scoring weights.
+
+The system should be treated as a decision-support tool rather than a replacement for human recruitment decisions.
+
+The accuracy and reliability of the complete application require further testing with diverse resumes and job descriptions.
+
+---
+
+**Project:** Intelligent NLP-Based Resume Screening System
+
+**Backend:** Python, Flask, spaCy, scikit-learn
+
+**Frontend:** React, JavaScript, Vite
+
+**Primary Application:** NLP-based resume screening and candidate ranking

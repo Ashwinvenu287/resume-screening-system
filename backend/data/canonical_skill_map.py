@@ -1,0 +1,17 @@
+CANONICAL_SKILL_MAP = {
+    "ml": "machine learning",
+    "machine learning": "machine learning",
+    "deep learning": "deep learning",
+    "tensorflow": "deep learning",
+    "pytorch": "deep learning",
+    "keras": "deep learning",
+    "nlp": "nlp",
+    "natural language processing": "nlp",
+    "huggingface": "nlp",
+    "huggingface transformers": "nlp",
+    "transformers": "nlp",
+    "bert": "nlp",
+    "sql": "sql",
+    "mysql": "sql",
+    "postgresql": "sql",
+}

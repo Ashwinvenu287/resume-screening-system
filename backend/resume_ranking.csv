@@ -1,0 +1,4 @@
+Rank,Resume ID,Final Score (%),Decision,Skill Match (%),Semantic Similarity,Matched Skills,Missing Skills
+1,Resume_3,65.57,PARTIAL MATCH,88.24,0.32,"machine learning, python, nlp, deep learning",mlops
+2,Resume_1,64.99,PARTIAL MATCH,88.24,0.30,"machine learning, python, nlp, deep learning",mlops
+3,Resume_2,15.05,WEAK MATCH,23.53,0.02,python,"machine learning, nlp, deep learning, mlops"
